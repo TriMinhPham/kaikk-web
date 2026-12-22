@@ -16,7 +16,12 @@ export default function ServicesContent({ locale }: { locale: Locale }) {
     <>
       <JsonLd data={serviceJsonLd(locale, t.sections.map((section, i) => ({ name: section.title, description: section.desc || m.examples[i], path: `/services#service-${i + 1}` })))} />
       <Breadcrumbs locale={locale} trail={[{ name: t.title, path: "/services" }]} />
-      <section className="page-heading site-width"><p className="eyebrow">{m.servicesLabel}</p><h1>{t.title}</h1><p>{m.servicesIntro}</p></section>
+      <section className="page-heading site-width">
+        <p className="eyebrow">{m.servicesLabel}</p>
+        <h1>{t.title}</h1>
+        <p>{m.servicesIntro}</p>
+        <p>{m.comedyCommercials.before}<a className="inline-link" href={m.comedyCommercials.href}>{m.comedyCommercials.label}</a>{m.comedyCommercials.after}</p>
+      </section>
       <section className="site-width" aria-label={t.title}>
         {t.sections.map((section, i) => <article className="service-detail" id={`service-${i + 1}`} key={section.title}>
           <h2>{section.title}</h2>

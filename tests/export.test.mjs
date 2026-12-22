@@ -56,6 +56,22 @@ for (const route of routes) {
   });
 }
 
+for (const route of ['/', '/services', '/en', '/en/services']) {
+  test(`comedy commercial production link: ${route}`, () => {
+    const en = route.startsWith('/en');
+    const main = read(route).match(/<main id="main-content">([\s\S]*?)<\/main>/)[1]
+      .replace(/<script[\s\S]*?<\/script>/g, '');
+    const links = [...main.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)]
+      .map(([, attrs, label]) => ({ attrs, label, href: attrs.match(/\shref="([^"]*)"/)?.[1] }))
+      .filter(({ href }) => href?.startsWith('https://ads.kaikk.jp/'));
+    assert.equal(links.length, 1, 'exactly one crawlable link in the main content');
+    const [{ attrs, href, label }] = links;
+    assert.equal(href, en ? 'https://ads.kaikk.jp/en/' : 'https://ads.kaikk.jp/');
+    assert.match(label.replace(/<[^>]+>/g, ''), en ? /comedy commercial production/i : /コメディCM制作/);
+    assert.doesNotMatch(attrs, /\srel="[^"]*\bnofollow\b/i);
+  });
+}
+
 test('visible FAQs and FAQPage structured data match exactly', () => {
   for (const route of ['/', '/en', ...solutionPaths, ...solutionPaths.map(p => `/en${p}`)]) {
     const html = read(route);
