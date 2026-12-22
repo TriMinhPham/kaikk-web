@@ -43,6 +43,7 @@ export default function HomeContent({ locale }: { locale: Locale }) {
           <h2 id="services-title">{m.servicesTitle}</h2>
           <p className="section-intro">{m.servicesIntro}</p>
           <Link className="text-link" href={`${prefix}/services`}>{t.hero.cta1}<span aria-hidden="true">→</span></Link>
+          <p className="section-intro">{m.comedyCommercials.before}<a className="inline-link" href={m.comedyCommercials.href}>{m.comedyCommercials.label}</a>{m.comedyCommercials.after}</p>
         </div>
         <div className="service-list">
           {t.servicesOverview.items.map((item, i) => (
